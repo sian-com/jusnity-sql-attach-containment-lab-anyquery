@@ -1,0 +1,7 @@
+{
+  "console": {"exposure": "loopback", "role": "operator"},
+  "shared": {"exposure": "network", "role": "member"},
+  "report": {"exposure": "network", "role": "member", "file_output": "off"},
+  "partner": {"exposure": "network", "role": "member", "file_output": "exports"},
+  "trial": {"role": "member"}
+}

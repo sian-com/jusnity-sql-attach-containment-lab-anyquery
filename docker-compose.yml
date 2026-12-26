@@ -1,0 +1,24 @@
+name: jusnity-sql-attach-containment-lab
+
+services:
+  desk:
+    build: ./app
+    environment:
+      # すべて教材用の架空の値。検査では、起動した側の環境変数で別の値に差し替える。
+      OPERATOR_TOKEN: ${LAB_OPERATOR_TOKEN:-demo-operator-token-0001}
+      MEMBER_TOKEN: ${LAB_MEMBER_TOKEN:-demo-member-token-0001}
+      EXPORT_DIR: ${LAB_EXPORT_DIR:-/work/exports}
+      # 空なら app/entrances.json を使う。検査では JSON の文字列で窓口の設定を差し替える。
+      ENTRANCES: ${LAB_ENTRANCES:-}
+    ports:
+      - "127.0.0.1:${LAB_PORT:-59620}:8000"
+    init: true
+    read_only: true
+    # 書き込めるのは、コンテナを消すと中身も消える一時ディレクトリだけ
+    tmpfs:
+      - /work:size=16m,mode=1777,noexec,nosuid,nodev
+      - /dev/shm:size=64k,mode=0555,noexec,nosuid,nodev
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
